@@ -1,0 +1,11 @@
+.git
+node_modules
+.next
+.vinext
+dist
+out
+.wrangler
+.sites-runtime
+.openai
+.env*
+*.zip
