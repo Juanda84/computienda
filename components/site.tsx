@@ -50,7 +50,7 @@ export function Footer() {
       <div className="footer-col"><strong>Contacto</strong><WhatsAppLink message="Hola, quiero hablar con Computienda sobre mi empresa.">{PHONE}</WhatsAppLink><span>{EMAIL}</span><span>Cra. 6 #22-35, Pereira</span></div>
       <div className="footer-col"><strong>Tienda online</strong><a href={STORE_URL} target="_blank" rel="noopener noreferrer">Explorar la tienda <ArrowUpRight size={14} /></a><span>Encuentra equipos y productos para tu día a día.</span></div>
     </div>
-    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Computienda. Pereira, Colombia.</span><span>Soluciones para empresas del Eje Cafetero.</span></div>
+    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Computienda. Pereira, Colombia.</span><span>Tecnología que acompaña empresas en Colombia, rumbo a Latinoamérica.</span></div>
   </footer>;
 }
 
@@ -66,7 +66,7 @@ export function ContactBand() {
     <div className="container contact-band-details reveal">
       <div><Phone size={19} /><span><strong>WhatsApp empresarial</strong><WhatsAppLink message="Hola, quisiera hablar con un asesor empresarial de Computienda.">{PHONE}</WhatsAppLink></span></div>
       <div><Mail size={19} /><span><strong>Correo electrónico</strong><span>{EMAIL}</span></span></div>
-      <div><MapPin size={19} /><span><strong>Estamos en Pereira</strong><span>Cra. 6 #22-35 · Eje Cafetero</span></span></div>
+      <div><MapPin size={19} /><span><strong>Estamos en Pereira</strong><span>Cra. 6 #22-35, cobertura nacional</span></span></div>
     </div>
   </section>;
 }

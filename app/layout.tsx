@@ -4,8 +4,8 @@ import { Motion } from "@/components/motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Computienda Empresas | Tecnología y soporte en Pereira", template: "%s | Computienda Empresas" },
-  description: "Equipos, infraestructura, redes, seguridad y soporte TI para empresas en Pereira y el Eje Cafetero. Habla con un especialista de Computienda.",
+  title: { default: "Computienda Empresas | Tecnología y soporte TI para empresas en Colombia", template: "%s | Computienda Empresas" },
+  description: "Equipos, infraestructura, redes, seguridad y soporte TI para empresas en Colombia y Latinoamérica. Desde Pereira acompañamos tu operación en todo el país. Habla con un especialista de Computienda.",
   icons: { icon: "/favicon.png", shortcut: "/favicon.png" },
 };
 

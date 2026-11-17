@@ -1,7 +1,14 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Cable, Headphones, Laptop2 } from "lucide-react";
 import { ContactBand, Eyebrow, WhatsAppLink } from "@/components/site";
 
-const capabilities = ["Equipos empresariales", "Infraestructura", "Soporte humano", "Seguridad", "Continuidad"];
+const partners: { name: string; logo?: string }[] = [
+  { name: "Fortinet", logo: "/logos/fortinet.svg" },
+  { name: "Sophos", logo: "/logos/sophos.svg" },
+  { name: "Acronis", logo: "/logos/acronis.svg" },
+  { name: "Veeam" },
+  { name: "WithSecure" },
+  { name: "Microsoft", logo: "/logos/microsoft.svg" },
+];
 
 export default function Home() {
   return <main className="new-home">
@@ -13,7 +20,7 @@ export default function Home() {
       </div>
       <div className="container immersive-stage">
         <div className="immersive-copy">
-          <Eyebrow light>SOLUCIONES EMPRESARIALES · PEREIRA</Eyebrow>
+          <Eyebrow light>SOLUCIONES EMPRESARIALES / COLOMBIA</Eyebrow>
           <h1 id="home-title">
             <span className="hero-line"><span>La tecnología</span></span>
             <span className="hero-line"><span>que mueve</span></span>
@@ -28,26 +35,33 @@ export default function Home() {
         <div className="hero-side-note" aria-hidden="true"><span className="pulse-line" /><span>TECNOLOGÍA QUE RESPONDE<br />A TU OPERACIÓN</span></div>
         <div className="hero-ground">
           <a href="#nosotros" className="hero-scroll-link"><span className="scroll-ring"><ArrowDown size={18} /></span><span>Desliza para explorar</span></a>
-          <span className="hero-coordinates">PEREIRA, COLOMBIA <i /> EJE CAFETERO</span>
+          <span className="hero-coordinates">DESDE PEREIRA PARA COLOMBIA <i /> RUMBO A LATINOAMÉRICA</span>
         </div>
       </div>
     </section>
 
-    <div className="capability-rail" aria-label="Áreas de Computienda">
-      <div className="capability-flow">
-        {[0,1].map(copy => <div className="capability-set" key={copy} aria-hidden={copy === 1}>
-          {capabilities.map((item,i) => <span key={item}><span className="capability-star" aria-hidden="true">✳</span>{item}</span>)}
-        </div>)}
+    <div className="partner-rail" aria-label="Somos partners de Fortinet, Sophos, Acronis, Veeam Backup, WithSecure y Microsoft">
+      <span className="partner-rail-title">Somos partners de</span>
+      <div className="partner-marquee" aria-hidden="true">
+        <div className="partner-flow">
+          {[0,1].map(copy => <div className="partner-set" key={copy}>
+            {partners.map(p => <span className="partner-item" key={p.name}>
+              {p.logo
+                ? <img src={p.logo} alt={p.name} className="partner-logo" />
+                : <span className={`partner-wordmark partner-wordmark-${p.name.toLowerCase()}`}>{p.name === "WithSecure" ? <>With<b>Secure</b></> : p.name}</span>}
+            </span>)}
+          </div>)}
+        </div>
       </div>
     </div>
 
     <section className="company-bridge" id="nosotros" aria-labelledby="company-title">
       <div className="container company-layout">
         <div className="company-copy reveal">
-          <Eyebrow>COMPUTIENDA · DESDE PEREIRA</Eyebrow>
+          <Eyebrow>COMPUTIENDA / COLOMBIA</Eyebrow>
           <h2 id="company-title">Un aliado para <span>toda tu operación.</span></h2>
-          <p>Te ayudamos a elegir, conectar y mantener la tecnología de tu empresa. Con criterio técnico, atención cercana y acompañamiento después de la entrega.</p>
-          <div className="company-experience"><strong>20<span>+</span></strong><span>años acompañando empresas<br />del Eje Cafetero.</span></div>
+          <p>Te ayudamos a elegir, conectar y mantener la tecnología de tu empresa. Con criterio técnico, atención cercana y acompañamiento después de la entrega. Operamos desde Pereira para toda Colombia, con la mirada puesta en Latinoamérica.</p>
+          <div className="company-experience"><strong>20<span>+</span></strong><span>años acompañando empresas,<br />del Eje Cafetero a toda Colombia.</span></div>
         </div>
         <div className="company-connections reveal" aria-label="Explora nuestras soluciones">
           <a href="#equipos"><span className="connection-icon"><Laptop2 size={25} strokeWidth={1.6} /></span><span><strong>Equipar</strong><span>La tecnología adecuada para cada equipo.</span></span><ArrowDown size={19} /></a>
@@ -80,13 +94,19 @@ export default function Home() {
             <span className="story-number">02 / INFRAESTRUCTURA</span>
             <Cable size={31} strokeWidth={1.5} className="story-symbol" />
             <h3>Lo invisible también sostiene tu operación.</h3>
-            <p>Redes, conectividad y respaldo eléctrico. Seguridad, licenciamiento y backup para cuidar tu información y mantener conectada tu empresa.</p>
+            <p>Redes, conectividad y respaldo eléctrico. Seguridad, licenciamiento y backup para cuidar tu información y mantener conectada tu empresa. Somos partners de las marcas líderes del sector.</p>
             <WhatsAppLink message="Hola, necesito asesoría en infraestructura, redes o seguridad para mi empresa." className="story-action">Consultar infraestructura <ArrowUpRight size={20} /></WhatsAppLink>
           </div>
-          <div className="network-scene" aria-hidden="true">
+          <div className="network-scene" aria-label="Partners de Fortinet, Sophos, Acronis, WithSecure, Microsoft y Veeam">
             <span className="network-circle circle-one" /><span className="network-circle circle-two" /><span className="network-circle circle-three" />
-            <span className="network-core"><span>CT</span></span>
-            <span className="network-node node-one">REDES</span><span className="network-node node-two">ENERGÍA</span><span className="network-node node-three">SEGURIDAD</span>
+            <span className="network-label">Partners oficiales</span>
+            <span className="network-core"><img src="/favicon.png" alt="Computienda" className="core-logo" /></span>
+            <span className="network-node node-one"><img src="/logos/fortinet.svg" alt="Fortinet" className="node-logo" /><span className="node-tag">Firewall</span></span>
+            <span className="network-node node-two"><span className="node-wordmark">With<b>Secure</b></span><span className="node-tag">Endpoints</span></span>
+            <span className="network-node node-three"><img src="/logos/acronis.svg" alt="Acronis" className="node-logo" /><span className="node-tag">Ciberprotección</span></span>
+            <span className="network-node node-four"><img src="/logos/microsoft.svg" alt="Microsoft" className="node-logo" /><span className="node-tag">Licenciamiento</span></span>
+            <span className="network-node node-five"><img src="/logos/veeam.svg" alt="Veeam" className="node-logo node-logo-mark" /><span className="node-tag">Veeam Backup</span></span>
+            <span className="network-node node-six"><img src="/logos/sophos.svg" alt="Sophos" className="node-logo" /><span className="node-tag">Endpoint XDR</span></span>
           </div>
         </article>
         <article className="story-card story-card-three">
