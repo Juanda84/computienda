@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, ShoppingBag } from "lucide-react";
 import { MobileMenu } from "@/components/mobile-menu";
 
 export const PHONE = "+57 310 410 7859";
@@ -31,7 +31,7 @@ export function Header() {
         {NAV.map(([label,href]) => <a key={href} href={href}>{label}</a>)}
       </nav>
       <div className="header-actions">
-        <a className="store-link" href={STORE_URL} target="_blank" rel="noopener noreferrer">Tienda online <ArrowUpRight size={14} /></a>
+        <a className="store-link" href={STORE_URL} target="_blank" rel="noopener noreferrer"><ShoppingBag size={15} strokeWidth={2} /> Tienda <ArrowUpRight size={13} /></a>
         <WhatsAppLink className="header-cta" message="Hola, quiero hablar con un asesor sobre tecnología para mi empresa.">Hablar con un asesor <ArrowUpRight size={15} /></WhatsAppLink>
       </div>
       <MobileMenu nav={NAV} storeUrl={STORE_URL} advisorHref={whatsapp("Hola, quiero hablar con un asesor sobre tecnología para mi empresa.")} />
