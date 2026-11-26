@@ -10,6 +10,30 @@ const partners: { name: string; logo?: string }[] = [
   { name: "Microsoft", logo: "/logos/microsoft.svg" },
 ];
 
+const clients: [string, string][] = [
+  ["Alcaldía Mayor de Tunja", "/clients/tunja.webp"],
+  ["SENA", "/clients/sena.png"],
+  ["Universidad Tecnológica de Pereira", "/clients/utp.png"],
+  ["Universidad Católica de Pereira", "/clients/universidad-catolica-pereira.webp"],
+  ["Universidad del Tolima", "/clients/universidad-tolima.png"],
+  ["Universidad de Ibagué", "/clients/universidad-ibague.png"],
+  ["Universidad del Quindío", "/clients/universidad-quindio.png"],
+  ["Universidad de Manizales", "/clients/universidad-manizales.jpg"],
+  ["Comfamiliar Risaralda", "/clients/comfamiliar-risaralda.jpg"],
+  ["CARDER", "/clients/carder.png"],
+  ["Contraloría General del Risaralda", "/clients/contraloria-risaralda.png"],
+  ["Municipio de Dosquebradas", "/clients/dosquebradas.png"],
+  ["Departamento del Chocó", "/clients/departamento-choco.jpg"],
+  ["Valvoline", "/clients/valvoline.png"],
+  ["Tecnodiesel", "/clients/tecnodiesel.png"],
+  ["Metales y Maderas", "/clients/metales-maderas.png"],
+  ["Cedicaf", "/clients/cedicaf.png"],
+  ["Clínica de Fracturas", "/clients/clinica-fracturas.webp"],
+  ["Gimnasio Pereira", "/clients/gimnasio-pereira.png"],
+  ["Liceo Francés de Pereira", "/clients/liceo-frances-pereira.jpg"],
+  ["Colegio Católico Baltasar Álvarez Restrepo", "/clients/colegio-catolico-baltasar.jpg"],
+];
+
 export default function Home() {
   return <main className="new-home">
     <section className="immersive-hero" id="inicio" aria-labelledby="home-title">
@@ -153,6 +177,22 @@ export default function Home() {
             ["03","Implementar","Ponemos la solución en marcha y acompañamos a tu equipo en el proceso."],
             ["04","Acompañar","Seguimos presentes para cuidar el funcionamiento de la tecnología."],
           ].map(([n,title,copy]) => <div className="journey-step reveal" key={n}><span className="journey-n">{n}</span><div><h3>{title}</h3><p>{copy}</p></div><ArrowRight size={20} /></div>)}
+        </div>
+      </div>
+    </section>
+    <section className="clients-band" aria-labelledby="clients-title">
+      <div className="container clients-head reveal">
+        <Eyebrow>CONFÍAN EN NOSOTROS</Eyebrow>
+        <h2 id="clients-title">Empresas que han <span>confiado en nosotros.</span></h2>
+        <p>Entidades, instituciones y empresas que respaldan nuestro trabajo en Colombia.</p>
+      </div>
+      <div className="clients-marquee" aria-label="Logotipos de clientes de Computienda">
+        <div className="clients-flow">
+          {[0,1].map(copy => <div className="clients-set" key={copy} aria-hidden={copy === 1}>
+            {clients.map(([name,logo]) => <span className="client-item" key={name + copy}>
+              <img src={logo} alt={copy === 0 ? name : ""} className="client-logo" loading="lazy" />
+            </span>)}
+          </div>)}
         </div>
       </div>
     </section>
