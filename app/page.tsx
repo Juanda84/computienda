@@ -10,28 +10,29 @@ const partners: { name: string; logo?: string }[] = [
   { name: "Microsoft", logo: "/logos/microsoft.svg" },
 ];
 
-const clients: [string, string][] = [
-  ["Alcaldía Mayor de Tunja", "/clients/tunja.webp"],
-  ["SENA", "/clients/sena.png"],
-  ["Universidad Tecnológica de Pereira", "/clients/utp.png"],
-  ["Universidad Católica de Pereira", "/clients/universidad-catolica-pereira.webp"],
-  ["Universidad del Tolima", "/clients/universidad-tolima.png"],
-  ["Universidad de Ibagué", "/clients/universidad-ibague.png"],
-  ["Universidad del Quindío", "/clients/universidad-quindio.png"],
-  ["Universidad de Manizales", "/clients/universidad-manizales.jpg"],
-  ["Comfamiliar Risaralda", "/clients/comfamiliar-risaralda.jpg"],
-  ["CARDER", "/clients/carder.png"],
-  ["Contraloría General del Risaralda", "/clients/contraloria-risaralda.png"],
-  ["Municipio de Dosquebradas", "/clients/dosquebradas.png"],
-  ["Departamento del Chocó", "/clients/departamento-choco.jpg"],
-  ["Valvoline", "/clients/valvoline.png"],
-  ["Tecnodiesel", "/clients/tecnodiesel.png"],
-  ["Metales y Maderas", "/clients/metales-maderas.png"],
-  ["Cedicaf", "/clients/cedicaf.png"],
-  ["Clínica de Fracturas", "/clients/clinica-fracturas.webp"],
-  ["Gimnasio Pereira", "/clients/gimnasio-pereira.png"],
-  ["Liceo Francés de Pereira", "/clients/liceo-frances-pereira.jpg"],
-  ["Colegio Católico Baltasar Álvarez Restrepo", "/clients/colegio-catolico-baltasar.jpg"],
+// [nombre, logo, altura en px]: la altura iguala el peso visual según la proporción de cada logo.
+const clients: [string, string, number][] = [
+  ["Alcaldía Mayor de Tunja", "/clients/tunja.webp", 53],
+  ["SENA", "/clients/sena.png", 64],
+  ["Universidad Tecnológica de Pereira", "/clients/utp.png", 62],
+  ["Universidad Católica de Pereira", "/clients/universidad-catolica-pereira.webp", 48],
+  ["Universidad del Tolima", "/clients/universidad-tolima.png", 64],
+  ["Universidad de Ibagué", "/clients/universidad-ibague.png", 52],
+  ["Universidad del Quindío", "/clients/universidad-quindio.png", 64],
+  ["Universidad de Manizales", "/clients/universidad-manizales.jpg", 64],
+  ["Comfamiliar Risaralda", "/clients/comfamiliar-risaralda.jpg", 41],
+  ["CARDER", "/clients/carder.png", 64],
+  ["Contraloría General del Risaralda", "/clients/contraloria-risaralda.png", 58],
+  ["Municipio de Dosquebradas", "/clients/dosquebradas.png", 64],
+  ["Departamento del Chocó", "/clients/departamento-choco.jpg", 64],
+  ["Valvoline", "/clients/valvoline.png", 62],
+  ["Tecnodiesel", "/clients/tecnodiesel.png", 35],
+  ["Metales y Maderas", "/clients/metales-maderas.png", 64],
+  ["Cedicaf", "/clients/cedicaf.png", 56],
+  ["Clínica de Fracturas", "/clients/clinica-fracturas.webp", 51],
+  ["Gimnasio Pereira", "/clients/gimnasio-pereira.png", 72],
+  ["Liceo Francés de Pereira", "/clients/liceo-frances-pereira.jpg", 52],
+  ["Colegio Católico Baltasar Álvarez Restrepo", "/clients/colegio-catolico-baltasar.jpg", 48],
 ];
 
 export default function Home() {
@@ -189,8 +190,8 @@ export default function Home() {
       <div className="clients-marquee" aria-label="Logotipos de clientes de Computienda">
         <div className="clients-flow">
           {[0,1].map(copy => <div className="clients-set" key={copy} aria-hidden={copy === 1}>
-            {clients.map(([name,logo]) => <span className="client-item" key={name + copy}>
-              <img src={logo} alt={copy === 0 ? name : ""} className="client-logo" loading="lazy" />
+            {clients.map(([name,logo,h]) => <span className="client-item" key={name + copy}>
+              <img src={logo} alt={copy === 0 ? name : ""} className="client-logo" loading="lazy" style={{ "--h": h } as React.CSSProperties} />
             </span>)}
           </div>)}
         </div>

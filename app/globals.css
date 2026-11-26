@@ -359,10 +359,11 @@ body.is-scrolled .site-header{top:8px;width:min(calc(100% - 38px),1360px);backgr
 .clients-flow{display:flex;width:max-content;animation:clients-move 65s linear infinite}
 .clients-marquee:hover .clients-flow{animation-play-state:paused}
 .clients-set{display:flex;align-items:center;flex:none}
-.client-item{display:flex;align-items:center;justify-content:center;padding:0 clamp(26px,3.4vw,54px);height:80px}
-.client-logo{max-height:52px;width:auto;max-width:155px;object-fit:contain;opacity:.82;filter:grayscale(.15);transition:opacity .3s,filter .3s,transform .3s}
+.client-item{display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,3vw,48px);height:84px}
+.client-logo{--k:1;height:calc(var(--h,56) * var(--k) * 1px);width:auto;max-width:200px;object-fit:contain;opacity:.9;filter:grayscale(.1);transition:opacity .3s,filter .3s,transform .3s}
 .client-item:hover .client-logo{opacity:1;filter:none;transform:scale(1.05)}
 @keyframes clients-move{to{transform:translateX(-50%)}}
+@media (max-width:768px){.client-item{height:68px}.client-logo{--k:.78}}
 .company-bridge{padding:100px 0;background:linear-gradient(115deg,#fff 40%,#f0f7ff)}
 .company-layout{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
 .company-copy h2{font-size:clamp(42px,4.3vw,64px);line-height:1.07;letter-spacing:-.065em;max-width:620px;margin:0}
